@@ -1,0 +1,12 @@
+# Python generated files
+__pycache__/
+*.pyc
+
+# Editor configuration
+.vscode/
+
+# Virtual environments
+.venv/
+
+# Generated results
+outputs/
