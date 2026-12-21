@@ -32,6 +32,6 @@ https://doi.org/10.1007/s11548-026-03625-z
 
 ## Author
 
-Zaeem Qureshi | Johns Hopkins University
-Katherine Lynch | Johns Hopkins University
+Zaeem Qureshi | Johns Hopkins University\
+Katherine Lynch | Johns Hopkins University\
 Mathematical Image Analysis — Fall 2026
