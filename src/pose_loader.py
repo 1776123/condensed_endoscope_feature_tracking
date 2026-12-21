@@ -7,18 +7,12 @@ from scipy.spatial.transform import Rotation, Slerp
 
 def load_poses(path):
     """Load timestamped rigid transformations."""
-
     data = np.loadtxt(path)
-
     timestamps = data[:, 0].astype(np.int64)
-
     # Convert meters to millimeters
     translations = data[:, 1:4] * 1000
-
     quaternions = data[:, 4:8]
-
     order = np.argsort(timestamps)
-
     return (
         timestamps[order],
         translations[order],

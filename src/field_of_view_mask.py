@@ -3,12 +3,7 @@
 import numpy as np
 
 
-def create_fov_mask(
-    image_shape,
-    center,
-    radius,
-    margin=30
-):
+def create_fov_mask(image_shape,center, radius, margin=30):
     """
     Generate a binary circular field-of-view mask.
 
@@ -23,11 +18,7 @@ def create_fov_mask(
     """
 
     height, width = image_shape[:2]
-
     cx, cy = center
-
     y, x = np.ogrid[:height, :width]
-
     mask = (x - cx)**2 + (y - cy)**2 <= (radius - margin)**2
-
     return mask

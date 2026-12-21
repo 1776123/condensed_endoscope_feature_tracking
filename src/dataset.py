@@ -1,10 +1,8 @@
-"""Utilities for loading ESS-IO endoscopic images."""
+"""Loading ESS-IO endoscopic images."""
 
 from pathlib import Path
-
 import cv2
 import numpy as np
-
 from config import ESS_IO_PATH
 
 
@@ -31,17 +29,12 @@ def get_image_paths(sequence: str) -> list[Path]:
 
 
 def load_image(image_path: Path) -> np.ndarray:
-    """Load an endoscopic image in RGB format."""
-
+    # RGB load in image
     image = cv2.imread(str(image_path))
-
     if image is None:
         raise ValueError(f"Cannot load {image_path}")
-
     return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
 
 def get_timestamp(image_path: Path) -> int:
-    """Return the image acquisition timestamp in nanoseconds."""
-
     return int(image_path.stem)

@@ -146,8 +146,6 @@ def main():
     output_path = output_dir / "harris_shi_tomasi.png"
     fig.savefig(output_path, dpi=300, bbox_inches="tight")
     print(f"Figure saved to: {output_path}")
-    plt.show()
-    plt.savefig("../outputs/harris_shi_tomasi.png", dpi=300, bbox_inches="tight")
 
 if __name__ == "__main__":
     main()
