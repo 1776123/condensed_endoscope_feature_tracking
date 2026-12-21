@@ -19,7 +19,7 @@ def compute_gradients(image: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return Ix, Iy
 
 # Derive local structure matrix from image gradients
-def compute_structure_tensor(Ix, Iy, sigma=1.5):
+def compute_structure_tensor(Ix, Iy, sigma=2.0):
     Ixx = Ix * Ix
     Iyy = Iy * Iy
     Ixy = Ix * Iy
@@ -47,7 +47,7 @@ def shi_tomasi_response(Mxx, Myy, Mxy):
     return lambda_min
 
 # Extract strong spatially separated features.
-def select_features(response, mask, threshold=0.01, window_size=15, max_features=300):
+def select_features(response, mask, threshold=0.05, window_size=21, max_features=150):
     # We ar taking response: Feature response map (H, W) and mask: Valid FOV mask (H, W) as inputs, along with threshold, window_size, and max_features parameters.
     # Output is the feature coordinates just x,y and their corresponding scores.
     response_copy = response.copy()
