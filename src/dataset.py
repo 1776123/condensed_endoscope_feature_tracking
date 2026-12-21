@@ -1,4 +1,3 @@
-"""Loading ESS-IO endoscopic images."""
 
 from pathlib import Path
 import cv2
@@ -7,24 +6,11 @@ from config import ESS_IO_PATH
 
 
 def get_image_paths(sequence: str) -> list[Path]:
-    """Return image paths sorted chronologically."""
-
-    image_dir = (
-        ESS_IO_PATH
-        / "01_endoscope"
-        / "00_endoscope_imgs"
-        / sequence
-        / "colorimage"
-    )
-
+    # Return image paths sorted chronologically.
+    image_dir = (ESS_IO_PATH/ "01_endoscope"/ "00_endoscope_imgs"/ sequence/"colorimage")
     if not image_dir.is_dir():
         raise FileNotFoundError(image_dir)
-
-    image_paths = sorted(
-        image_dir.glob("*.jpg"),
-        key=lambda path: int(path.stem)
-    )
-
+    image_paths = sorted( image_dir.glob("*.jpg"), key=lambda path: int(path.stem))
     return image_paths
 
 

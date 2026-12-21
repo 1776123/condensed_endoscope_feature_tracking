@@ -46,23 +46,10 @@ def shi_tomasi_response(Mxx, Myy, Mxy):
     lambda_min = (trace - discriminant) / 2
     return lambda_min
 
-
+# Extract strong spatially separated features.
 def select_features(response, mask, threshold=0.01, window_size=15, max_features=300):
-    """
-    Extract strong spatially separated features.
-
-    Inputs:
-        response: Feature response map (H, W).
-        mask: Valid FOV mask (H, W).
-        threshold: Relative response threshold.
-        window_size: Local maximum search window.
-        max_features: Maximum number of retained features.
-
-    Outputs:
-        points: Feature coordinates (N, 2), in (x, y) order.
-        scores: Feature responses (N,).
-    """
-
+    # We ar taking response: Feature response map (H, W) and mask: Valid FOV mask (H, W) as inputs, along with threshold, window_size, and max_features parameters.
+    # Output is the feature coordinates just x,y and their corresponding scores.
     response_copy = response.copy()
     response_copy[~mask] = 0 #FOV mask
     max_response = np.max(response_copy) 
