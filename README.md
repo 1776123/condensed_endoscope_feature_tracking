@@ -16,7 +16,7 @@ The three tracking methods were evaluated using known synthetic image translatio
 
 Lucas-Kanade achieved approximately 100% accurate correspondence and the lowest endpoint RMSE, while SIFT produced the greatest number of correspondences.
 
-![Tracking comparison](assets/accuracy.png)
+![Tracking comparison](figures/comparison_all_Left1End_synthetic_20261220_224529/accuracy.png)
 
 These results are limited to synthetic translational motion and do not establish performance under physical camera motion.
 
